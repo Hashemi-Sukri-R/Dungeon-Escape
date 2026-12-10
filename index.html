@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>FSA Dungeon Escape</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=MedievalSharp&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>⚔ Dungeon Escape <small>BELAJAR FINITE STATE AUTOMATA (DFA) SAMBIL BERMAIN</small></h1>
+    <button id="sfxBtn" class="ghost">🔊 Efek: ON</button>
+  </header>
+
+  <!-- ====== BAGIAN MUSIK (ganti lagu di music/ atau lewat daftar TRACKS di script.js) ====== -->
+  <section class="panel music" id="musicBar">
+    <span class="mi">🎵</span>
+    <select id="trackSel" aria-label="Pilih lagu"></select>
+    <button id="playBtn" class="ghost">▶ Putar</button>
+    <label class="vol">🔉 <input id="vol" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+    <span id="trackInfo" class="tiny"></span>
+    <audio id="bgm" loop preload="auto"></audio>
+  </section>
+
+  <!-- ====== MISI ====== -->
+  <section class="panel missions">
+    <b id="seedInfo">🎲 Dungeon</b><b>🎯 Misi:</b>
+    <span class="mis" id="m1">1. Dapatkan Kunci Perunggu 🥉</span>
+    <span class="mis" id="m2">2. Buka pintu besi, ambil Kunci Emas 🥇</span>
+    <span class="mis" id="m3">3. Buka gerbang &amp; kabur 🌅</span>
+  </section>
+
+  <!-- ====== PETA STATE (DI ATAS) ====== -->
+  <section class="panel mapPanel">
+    <h2>🗺️ Peta State (DFA)</h2>
+    <div class="gwrap"><svg id="graph" viewBox="0 0 1240 595"></svg></div>
+    <p class="tiny">🟡 state sekarang · panah emas = input yang bisa dipakai · 🔵 jalur terakhir · 💀👹 = ujung jalur gagal · ◎ lingkaran ganda = state akhir · 🥉🥇 = kunci yang dibawa</p>
+    <details class="chipsBox"><summary>Daftar semua state</summary><div id="chips"></div></details>
+  </section>
+
+  <main class="grid">
+    <!-- KIRI: GAME -->
+    <section class="panel">
+      <div id="scene">
+        <div id="room"></div><div id="hud"></div>
+        <span class="torch" style="left:12%">🔥</span><span class="torch" style="right:12%">🔥</span>
+        <div id="art"></div><div id="hero">🧙</div><div id="fx"></div>
+      </div>
+      <div id="msg" aria-live="polite"></div>
+      <div id="pad"></div>
+      <div class="row2">
+        <button id="hint">💡 Petunjuk</button>
+        <button id="auto">🤖 Demo Jalan Menang</button>
+        <button id="restart" disabled>🔄 Coba Lagi</button>
+        <button id="newD">🎲 Dungeon Baru</button>
+      </div>
+      <p class="tiny">Keyboard: ↑ ← → ↓ gerak · C cari · K kunci · S senyap · R coba lagi · N dungeon baru</p>
+    </section>
+
+    <!-- KANAN: PENJELASAN, TES STRING, LOG -->
+    <section class="side">
+      <div class="panel"><h2>🧠 Apa yang barusan terjadi?</h2><div id="explain"></div></div>
+      <div class="panel">
+        <h2>🧪 Tes String Input</h2>
+        <p class="tiny">Ketik rangkaian input (MAJU KIRI KANAN MUNDUR CARI KUNCI SENYAP), lalu lihat apakah DFA menerimanya (berakhir di ESCAPED). Dijalankan di dungeon yang sedang aktif.</p>
+        <div class="row2"><input id="strIn" placeholder="contoh: MAJU KIRI CARI ..." spellcheck="false"><button id="strRun">▶ Jalankan</button></div>
+        <div id="word"></div>
+      </div>
+      <div class="panel"><h2>📜 Log transisi δ(q, a)</h2><div id="log"></div></div>
+    </section>
+  </main>
+
+  <details class="panel">
+    <summary>📋 Tabel transisi &amp; definisi formal</summary>
+    <div id="tt"></div>
+  </details>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
